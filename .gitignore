@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+dist_installer/
+
+# Binaries & packaging backups
+*.exe
+*.spec.bak
+
+# Local SQLite databases & journals
+*.db
+*.db-wal
+*.db-shm
+
+# Environment & OS files
+.env
+Thumbs.db
+.DS_Store
+*.log
