@@ -174,9 +174,9 @@ class PortfolioEngine:
                 while qty_to_sell > ZERO and lots:
                     lot = lots[0]
                     consumed = min(lot.remaining_qty, qty_to_sell)
-                    total_cost = consumed * lot.unit_cost
-                    total_proceeds = consumed * net_proceeds_per_unit
-                    pnl = total_proceeds - total_cost
+                    q_cost = quantize_usd(consumed * lot.unit_cost)
+                    q_proceeds = quantize_usd(consumed * net_proceeds_per_unit)
+                    q_pnl = q_proceeds - q_cost
 
                     realized_sales.append(
                         RealizedLotSale(
@@ -188,12 +188,12 @@ class PortfolioEngine:
                             buy_date=lot.buy_date,
                             cost_basis_per_unit=lot.unit_cost,
                             proceeds_per_unit=net_proceeds_per_unit,
-                            total_cost_basis=quantize_usd(total_cost),
-                            total_proceeds=quantize_usd(total_proceeds),
-                            realized_pnl=quantize_usd(pnl),
+                            total_cost_basis=q_cost,
+                            total_proceeds=q_proceeds,
+                            realized_pnl=q_pnl,
                         )
                     )
-                    realized_pnl_by_ticker[ticker] += pnl
+                    realized_pnl_by_ticker[ticker] += q_pnl
 
                     lot.remaining_qty -= consumed
                     qty_to_sell -= consumed
